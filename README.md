@@ -1,5 +1,4 @@
-# Thanks to unsloth-ud-q4_k_xl writing this readme from my Strix-HALO
-# Thanks to unsloth-ud-q4_k_xl writing the example application too
+
 
 # CanDLL — Qt CAN bus DLL (PEAK-System PCAN)
 
