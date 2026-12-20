@@ -831,6 +831,7 @@ void CanBus::pumpTxLocked(Emissions &out)
         return;
 
     const int burst = std::max(1, m_txBurstPerTick.load());
+    out.sent.reserve(qMin(burst, m_txQueue.size()));
     for (int i = 0; i < burst && !m_txQueue.isEmpty(); ++i) {
         const TxItem item = m_txQueue.dequeue();
         const TPCANStatus st = writeItem(item);
@@ -953,6 +954,7 @@ void CanBus::drainRxLocked(Emissions &out)
     // so it is halved back towards kRxBudgetDefault. Either way the work per
     // round stays bounded, so neither the engine nor the UI is starved.
     const int budget = qMax(m_rxBudget, kRxBudgetMin);
+    out.frames.reserve(budget);
     int count = 0;
     for (; count < budget; ++count) {
         const ReadResult r = readOneLocked(out);
